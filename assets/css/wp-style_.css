@@ -1,0 +1,1020 @@
+#wizard-energy-form {
+    max-width: 700px;
+    margin: 0 auto;
+    font-family: Arial, sans-serif;
+}
+
+.progress-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    background: #cccccc;
+    border-radius: 20px;
+}
+
+.progress-bar .step {
+    width: 20%;
+    height: 8px;
+    background-color: #ccc;
+}
+
+.progress-bar .step:last-child {
+    border-bottom-right-radius: 4px;
+    border-top-right-radius: 4px;
+}
+
+.progress-bar .step.completed {
+    background-color: #344039;
+}
+
+.progress-bar .step.completed:first-child {
+    border-bottom-left-radius: 4px;
+    border-top-left-radius: 4px;
+}
+
+
+.wizard-step {
+    display: none;
+}
+
+.wizard-step[data-step="1"] {
+    display: block;
+}
+
+button {
+    background-color: #0F7173;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+button.prev-btn {
+    background-color: transparent !important;
+    font-family: "Inter Tight", sans-serif;
+    color: #344039;
+    font-weight: 700;
+    font-size: 14px;
+    border: none;
+    padding: 0px;
+}
+
+button.prev-btn:hover, button.prev-btn:focus {
+    background-color: transparent !important;
+    color: #344039;
+}
+
+label.energy-form-label {
+    font-family: "Inter Tight", sans-serif;
+    font-size: 20px;
+    line-height: 29.5px;
+    font-weight: 400;
+    color: #344039;
+	padding-bottom: 10px;
+}
+
+.energy-form-group {
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-content: center;
+    align-items: center;
+}
+
+.energy-form-group-btn {
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-content: center;
+    align-items: center;
+}
+
+.energy-form-group-btn > button.prev-btn {
+    display: none;
+}
+
+.energy-form-group-container {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+}
+
+.mt-2 {
+    margin-top: 20px;
+}
+
+.mt-4 {
+    margin-top: 40px;
+}
+
+.mt-6 {
+    margin-top: 60px;
+}
+
+.energy-form-input {
+    width: 316px !important;
+    height: 40px;
+    border: 1.5px solid #344039 !important;
+}
+
+button.next-btn {
+    font-family: "Inter Tight", sans-serif;
+    color: #344039;
+    border:1px solid #344039;
+    padding: 10px 45px;
+}
+
+button.next-btn:hover, button.next-btn:focus, 
+button.submit-btn:hover, button.submit-btn :focus {
+    color: #FFFFFF;
+    background-color: #344039;
+}
+
+button.submit-btn {
+    font-family: "Inter Tight", sans-serif;
+    color: #344039;
+    border:1px solid #344039;
+    padding: 10px 65px;
+}
+
+
+/***/
+
+.heat-type-options {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+    gap: 15px;
+}
+
+@media only screen and (max-width: 600px) {	
+	label.energy-form-label {
+        font-size: 18px;
+        line-height: 26.5px;
+        padding-bottom: 5px;
+    }
+	
+    .heat-type-options {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .mt-6 {
+        margin-top: 30px;
+    }
+
+    .energy-form-group-container {
+        flex-wrap: wrap;
+    }
+
+    .energy-form-input {
+        width: 252px !important;
+    }
+
+    .checkbox-grid, .radio-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .checkbox-item, .radio-item {
+        width: 170px !important;
+    }
+
+    .checkbox-item span, .radio-item span {
+        font-size: 10px;
+    }
+
+    .person-card {
+        padding: 10px !important;
+        width: 106px !important;
+        height: 106px !important;
+    }
+
+    button.next-btn, button.submit-btn {
+        padding: 6px 30px;
+        font-size: 13.5px;
+    }
+
+    button.prev-btn {
+        font-family: "Inter Tight", sans-serif;
+        color: #344039;
+        border: 1px solid #344039;
+        padding: 6px 25px;
+        font-weight: 400;
+        font-size: 13.5px;
+    }
+
+    .wizard-step > button.prev-btn {
+        display: none;
+    }
+
+    .energy-form-group-btn { 
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    .energy-form-group-btn > button.prev-btn {
+        display: block;
+    }
+	
+	 p.selectedWork, p.costForecast {
+        font-size: 20px !important;    
+        line-height: 23.9px !important;
+    }
+	
+	p.simulationCost {
+		font-size: 26px !important;    
+        line-height: 30px !important;
+	}
+}
+
+@media (max-width: 768px) {
+   .styled-table {
+        border: 0;
+        table-layout: fixed;
+        width: 100%;
+    }
+
+    .styled-table thead th,
+    .styled-table tbody td {
+        width: 25%; 
+        vertical-align: middle !important;
+    }
+    
+
+    p#classeEnergetiqueCibleLabel, p#savingsLabel {
+        font-size: 16px !important;
+    }
+
+    p#savings, p#classeEnergetiqueCible {   
+        font-size: 18px !important;
+    }
+
+    .styled-table thead th {
+        font-size: 12px;
+        line-height: 16px !important;
+    }
+
+    div#savingsContainer {
+        border-top: 1px solid #344039;
+        padding-top: 20px;
+    }
+
+
+    .styled-table tbody tr {
+        /* display: block; 
+        margin-bottom: 15px; */
+    }
+
+    .styled-table tbody td {
+        /* display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 18px;
+        padding: 10px 15px;
+        border: none;
+        border-bottom: 1px solid #ddd;
+        position: relative; */
+    }
+
+    .styled-table tbody td:before {
+        /* content: attr(data-label); 
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-right: 10px;
+        color: #344039; */
+    }
+}
+
+/* Style pour le tableau */
+.styled-table {
+    width: 100%;
+    border-collapse: collapse; 
+}
+
+
+/* .styled-table thead {
+    display: table-header-group; 
+} */
+
+.styled-table tbody tr {
+    display: table-row;
+}
+
+/* Style spécifique pour les mobiles */
+@media (max-width: 768px) {
+    .styled-table thead {
+        /*display: none; */
+    }
+
+    .styled-table tbody tr {
+        /* display: block;  */
+        margin-bottom: 15px; 
+    }
+
+    .styled-table tbody tr td {
+        /* display: flex; */
+        /* justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        border: 1px solid #f2faf4; */
+    }
+
+    .styled-table tbody tr td::before {
+        /* content: attr(data-label);  */
+        font-weight: bold;
+        color: #344039;
+        text-transform: capitalize;
+    }
+
+    .styled-table tbody tr td:nth-child(2),
+    .styled-table tbody tr td:nth-child(3),
+    .styled-table tbody tr td:nth-child(4) { 
+        text-align: center;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        line-height: 20px !important;
+    }
+
+    .styled-table tbody tr td:nth-child(1) {
+        font-size: 14px !important;
+        line-height: 20px !important;
+    }
+
+    .styled-table tbody tr td:nth-child(1) {
+        padding: 15px 10px !important;
+        text-decoration: underline;
+        text-align: left !important;
+    }
+
+    /* .styled-table tbody tr td:nth-child(1):after {
+        display: none !important;
+    } */
+
+    .simulation-results {
+        padding: 40px 10px !important;
+    }
+
+    .image-container {
+        width: auto !important;
+    }
+    .image-container img {
+        display: none;
+    }
+}
+
+
+.heat-type-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #EEF9F3;
+    border-radius: 10px;
+    padding: 20px;
+    width: 115px;
+    height: 116px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #EEF9F3;
+    position: relative;   
+}
+
+.heat-type-card input[type="radio"] {
+    position: absolute;
+    top: 10px;
+    right: 9px;
+    width: 12px;
+    height: 12px;
+    accent-color: #B3CDBF;
+    background-color: #B3CDBF;
+    cursor: pointer;
+    appearance: none; 
+    -webkit-appearance: none;   
+    border: 2px solid #B3CDBF;
+    border-radius: 50%; 
+    outline: none;
+    transition: all 0.3s ease; 
+}
+
+/* Supprime l'apparence native du bouton radio */
+/* input[type="radio"] {
+    appearance: none; 
+    -webkit-appearance: none; 
+    width: 20px; 
+    height: 20px; 
+    border: 2px solid #B3CDBF; 
+    border-radius: 50%; 
+    outline: none; 
+    cursor: pointer; 
+    transition: all 0.3s ease; 
+} */
+
+/* Style pour l'état survolé */
+input[type="radio"]:hover {
+    border-color: #B3CDBF; 
+}
+
+/* Style pour l'état sélectionné */
+input[type="radio"]:checked {
+    border-color: #344039; 
+    background-color: #344039; 
+}
+
+/* Ajout d'un point intérieur pour l'état sélectionné */
+input[type="radio"]:checked::before {
+    content: ""; 
+    display: block;
+    width: 7px;
+    height: 7px;
+    margin: auto;
+    background-color: #344039; 
+    border-radius: 50%;
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.heat-type-card .heat-icon img {  
+    margin-bottom: 10px;
+}
+
+.heat-type-card span {
+    font-size: 13px;
+    line-height: 16px;
+    font-weight: 500;
+    color: #344039;
+    font-family: "Inter Tight", sans-serif;
+}
+
+.heat-type-card input[type="radio"]:checked + div,
+.heat-type-card input[type="radio"]:checked + span {
+    border-color: #344039;
+}
+
+.heat-type-card:hover {
+    border-color: #344039;
+    background-color: #e7f4ec;
+}
+
+.heat-type-card input:checked + .heat-icon img,
+.heat-type-card input:checked + span {
+    border-color: #344039;
+}
+
+.heat-type-card input:checked + div {
+    border-color: #344039;
+}
+
+/* Style pour le parent quand le bouton radio est checked */
+.heat-type-card input:checked + div ~ .heat-type-card {
+    border:#344039 !important;
+}
+
+
+/* Structure générale */
+.checkbox-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px; 
+    justify-content: center;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    background-color: #EEF9F3; 
+    border: 1px solid #EEF9F3;
+    border-radius: 8px; 
+    padding: 8px; 
+    /* width: 178px;  */
+    width: 213px;
+    gap: 3px;
+    height: 40px; 
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease; /* Animation */
+}
+
+/* État au survol */
+.checkbox-item:hover {
+    background-color: #e8f5e9; 
+    border: 2px solid #344039; 
+}
+
+/* Style de l'input */
+.checkbox-item input[type="checkbox"] {
+    display: none; 
+}
+
+/* Style de l'élément sélectionné */
+.checkbox-item input[type="checkbox"]:checked + span {
+    font-weight: 400; 
+    color: #344039; 
+}
+
+.checkbox-item input[type="checkbox"]:checked {
+    outline: none;
+}
+
+.checkbox-item.selected {
+    border: 2px solid #344039;
+}
+
+/* Texte */
+.checkbox-item span {
+    font-family: "Inter Tight", sans-serif;
+    font-size: 11px;
+    line-height: 18px;
+    font-weight: 400;
+    color: #344039;
+}
+
+
+fieldset {
+    border: none;
+    padding: 0px;
+}
+
+/* Grille des boutons */
+.radio-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px; 
+    justify-content: center;
+}
+
+/* Boutons radio stylisés */
+.radio-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    gap: 7px; 
+    background-color: #EEF9F3; 
+    border: 1px solid #EEF9F3; 
+    border-radius: 8px; 
+    padding: 8px; 
+    /* width: 178px;  */
+    width: 213px;
+    height: 40px; 
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Survol */
+.radio-item:hover {
+    background-color: #e8f5e9;
+    border-color: 344039;
+}
+
+/* Cacher les boutons radio natifs */
+.radio-item input[type="radio"] {
+    display: none;
+}
+
+/* Style quand sélectionné */
+.radio-item input[type="radio"]:checked + span {
+    font-weight: 400;
+    color: #344039;
+}
+
+.radio-item.selected {
+    border: 2px solid #344039 !important;
+}
+
+/* Texte */
+.radio-item span {
+    font-family: "Inter Tight", sans-serif;
+    font-size: 11px;
+    line-height: 18px;
+    font-weight: 400;
+    color: #344039;
+}
+
+/***/
+/* .person-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 35px;
+    justify-content: center;
+    margin: 20px 0;
+} */
+
+.person-options {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); 
+    gap: 20px 10px;
+    justify-content: center; 
+    margin: 20px 0;
+}
+
+.person-card.active,
+.heat-type-card.active {
+    border: 1px solid #344039;
+}
+
+@media (max-width: 768px) {
+    .person-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .person-options {
+        grid-template-columns: repeat(3, 1fr); 
+        gap: 12px 10px;
+    }
+}
+.person-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #EEF9F3;
+    border-radius: 10px;
+    padding: 15px;
+    width: 115px;
+    height: 116px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #EEF9F3;
+    position: relative;
+}
+
+.person-card:hover {
+    border-color: #344039;
+    background-color: #e7f4ec;
+}
+
+.person-card input[type="radio"] {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 12px;
+    height: 12px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 2px solid #B3CDBF;
+    background: #B3CDBF;
+    border-radius: 50%;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.person-card input[type="radio"]:checked {
+    border-color: #344039;
+    background-color: #344039;
+}
+
+.person-card input[type="radio"]:checked::before {
+    content: "";
+    display: block;
+    width: 8px;
+    height: 8px;
+    margin: auto;
+    background-color: #344039;
+    border-radius: 50%;
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.person-card img {
+    width: 60px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.person-card span {
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 500;
+    color: #344039;
+    font-family: "Inter Tight", sans-serif;
+}
+
+.person-card input[type="radio"]:checked + .person-icon img,
+.person-card input[type="radio"]:checked + span {
+    border-color: #344039;
+}
+
+
+input.error, select.error {
+    border-color: red;
+}
+
+.checkbox-grid.error {
+    border: 1px solid red;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+
+/* Style de base pour la section */
+.simulation-results {
+    background-color: #f2faf4; 
+    padding: 40px 80px;
+}
+
+/* Style pour le tableau */
+.styled-table {
+    width: 100%;
+    border-collapse: collapse; 
+}
+
+/* Style pour l'en-tête */
+.styled-table thead tr {
+    background-color: transparent;
+    text-align: left;
+    color: #344039;
+    font-family: "Inter Tight", Sans-serif; 
+    font-size: 25.17px;
+    font-weight: 400;
+    line-height: 24.9px;
+}
+
+/* Style pour les cellules */
+.styled-table td,
+.styled-table th {
+    padding: 15px; 
+    /* text-align: center;  */
+}
+
+/* Bordures */
+.styled-table tbody tr {
+    border: 2px solid #f2faf4;
+}
+
+.styled-table tbody tr td:nth-child(1) {
+    color: #344039;
+    font-family: "Inter Tight", Sans-serif;
+    font-size: 25.17px;
+    font-weight: 400;
+    line-height: 24.9px;
+    padding: 25px;
+}
+
+/* Texte gras pour les chiffres */
+.styled-table tbody tr td:nth-child(2),
+.styled-table tbody tr td:nth-child(3),
+.styled-table tbody tr td:nth-child(4) {
+    color: #344039;
+    font-family: "Inter Tight", Sans-serif;
+    font-size: 25.17px;
+    font-weight: 800;
+    line-height: 24.9px;
+    border: 2px solid #f2faf4;
+    vertical-align: middle;
+}
+
+
+.styled-table thead:first-child tr:first-child th {
+    border:none !important;
+}
+
+/* Style pour les points ou séparateurs */
+    
+/*.styled-table tbody tr td:nth-child(1):after {
+    content: url('../images/Line.png'); 
+    display: inline-block; 
+    width: 16px; 
+    height: auto; 
+    margin-right: 8px; 
+    padding-left: 4px;
+    vertical-align: middle; 
+}*/
+
+
+table tbody>tr:nth-child(odd)>td, table tbody>tr:nth-child(odd)>th {
+    background-color: #EEF9F3 !important;
+}
+
+
+/**** Simulation Resultats****/
+
+.simulation-container {
+    background-color: #F2F9F3;
+    padding: 20px;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+}
+
+.simulation-container h3 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 16px;
+    text-align: left;
+}
+
+.results-table thead tr {
+    background-color: #d8eae3;
+    text-align: left;
+    font-weight: bold;
+}
+
+.results-table th, .results-table td {
+    padding: 12px 15px;
+}
+
+.results-table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.results-table tbody tr:hover {
+    background-color: #eaf6f1;
+}
+
+.savings p {
+    font-size: 18px;
+    margin-top: 20px;
+    font-weight: bold;
+    color: #2b5329;
+}
+
+
+p.simulation_result {
+    color: #344039;
+    font-family: "Inter Tight", Sans-serif;
+    font-size: 15.17px;
+    font-weight: 400;
+    line-height: 24.9px;
+    vertical-align: middle;
+    padding-top: 15px;
+}
+
+th.table_header {
+    color: #344039;
+    font-family: "Inter Tight", Sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    text-align: left;
+    line-height: 24.9px;
+    vertical-align: middle;
+}
+
+th.table_title {
+    color: #344039;
+    font-family: "Inter Tight", Sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 19.9px;
+    vertical-align: middle;
+    text-align: center;
+}
+
+
+th.table_title span {
+    border: 1px solid #344039;
+    padding: 6px 11px;
+}
+
+tr.styled-title {
+    color: #344039;
+    font-family: "Inter Tight", Sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    text-align: left;
+    line-height: 19.9px;
+    vertical-align: middle;
+}
+
+td.styled-value {
+    font-weight: 700;
+    text-align: center;
+}
+
+table td, table th {    
+    border: 1px solid hsl(0deg 0% 100% / 7%) !important;
+}
+
+p.selectedWork {
+    color: #759B7B;
+    font-family: "Inter Tight", Sans-serif;
+    font-size: 42.17px;
+    font-weight: 600;
+    line-height: 34.9px;
+    text-align: center;
+}
+
+p.costForecast {
+    color: #B74C4C;
+    font-family: "Inter Tight", Sans-serif;
+    font-size: 42.17px;
+    font-weight: 600;
+    line-height: 40.9px;
+    text-align: center;
+}
+
+
+p.simulationCost {
+    color: #344039;
+    font-family: "Inter Tight", Sans-serif;
+    font-size: 36.17px;
+    font-weight: 600;
+    line-height: 40.9px;
+    text-align: center;
+}
+
+/***********/
+.custom-form {
+    background: #f0faf0; /* Fond léger */
+    padding: 20px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+}
+
+.form-group {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.input-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+label.form-label {
+    font-family: "Inter Tight", Sans-serif;
+    font-weight: 400;
+}
+
+span.required{
+    color: red;
+}
+
+input#prenom, input#nom, input#email, input#telephone, textarea#message {
+    border-style: solid;
+    border-width: 0px 0px 1.6px 0px;
+    border-color: #344039;
+    border-radius: 6px;
+    background: transparent;
+    padding: 11px 14px;
+    font-size: 16px;
+    outline: none;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #bbb;
+    font-style: italic;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+input.btn-submit {
+    background: #eef9f3;
+    color: #344039;
+    border-style: solid;
+    border-width: 1px 1px 1px 1px;
+    border-color: #344039;
+    border-radius: 5px 5px 5px 5px;
+    padding: 14px 35px 14px 35px;
+    font-family: "Inter Tight", Sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 18px;
+}
+
+input.btn-submit:hover {
+    background: #344039;
+    color: white;
+    transition: 0.3s;
+}
+
+.image-container {
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 10px;
+    width: 320px;
+}
